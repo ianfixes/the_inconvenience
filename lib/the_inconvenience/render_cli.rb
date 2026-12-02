@@ -1,0 +1,33 @@
+require "optparse"
+
+module TheInconvenience
+  class RenderCLI
+    def self.run(arguments, output: $stdout, error: $stderr)
+      options = {
+        config_dir: "config",
+        module_dir: "modules",
+        output_file: "output/example_rendered.html"
+      }
+
+      parser = OptionParser.new do |opts|
+        opts.banner = "Usage: render_report [options]"
+        opts.on("--config-dir DIR", "Directory containing groups.yaml") { |value| options[:config_dir] = value }
+        opts.on("--module-dir DIR", "Directory containing module YAML files") { |value| options[:module_dir] = value }
+        opts.on("--output-file FILE", "Path for the generated HTML file") { |value| options[:output_file] = value }
+      end
+      parser.parse!(arguments)
+
+      project_data = ProjectData.load(
+        config_dir: options[:config_dir],
+        module_dir: options[:module_dir]
+      )
+      HtmlReportRenderer.render(project_data: project_data, output_file: options[:output_file])
+      output.puts "Wrote #{options[:output_file]}"
+      0
+    rescue OptionParser::ParseError, ValidationError => cli_error
+      error.puts "Error: #{cli_error.message}"
+      error.puts parser if parser
+      1
+    end
+  end
+end

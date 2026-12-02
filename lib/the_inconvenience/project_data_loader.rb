@@ -1,0 +1,36 @@
+require "pathname"
+
+module TheInconvenience
+  class ProjectDataLoader
+    def initialize(config_dir:, module_dir:)
+      @config_dir = Pathname(config_dir)
+      @module_dir = Pathname(module_dir)
+    end
+
+    def load
+      groups_path = @config_dir.join("groups.yaml")
+      groups_config = GroupsConfig.from_yaml(
+        YamlLoader.load(groups_path),
+        path: groups_path
+      )
+
+      module_paths = @module_dir.glob("*.yaml").sort_by do |path|
+        path.basename(".yaml").to_s.downcase
+      end
+      if module_paths.empty?
+        raise ValidationError, "#{@module_dir} does not contain any YAML module files"
+      end
+
+      definitions = module_paths.map do |path|
+        ModuleDefinition.from_yaml(
+          name: path.basename(".yaml").to_s,
+          data: YamlLoader.load(path),
+          groups: groups_config.names,
+          path: path
+        )
+      end
+
+      ProjectData.new(groups: groups_config.names, modules: definitions)
+    end
+  end
+end
