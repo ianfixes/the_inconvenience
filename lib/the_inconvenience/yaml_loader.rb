@@ -2,11 +2,13 @@ require "yaml"
 require_relative "validation_error"
 
 module TheInconvenience
+
+  # Wrap basic YAML functions into a single operation
   class YamlLoader
     def self.from_text(text)
       YAML.safe_load(text)
-    rescue Psych::Exception => error
-      raise ValidationError, "Invalid YAML in #{path}: #{error.message}"
+    rescue Psych::Exception => e
+      raise ValidationError, "Invalid YAML in #{path}: #{e.message}"
     end
 
     def self.from_file(path)

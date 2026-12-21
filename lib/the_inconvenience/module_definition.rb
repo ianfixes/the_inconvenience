@@ -1,11 +1,13 @@
 module TheInconvenience
+
+  # Module data class and validator
   class ModuleDefinition
     attr_reader :name, :description, :items
 
     EXPECTED_KEYS = ["description", "items"].freeze
 
     def self.fail!(path, message)
-      raise ValidationError, message
+      raise ValidationError, "#{path}: #{message}"
     end
 
     def self.validate_structure!(data, path)

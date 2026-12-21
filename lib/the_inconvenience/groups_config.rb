@@ -1,4 +1,6 @@
 module TheInconvenience
+
+  # Validator for the configuration of the group names for packing
   class GroupsConfig
     attr_reader :names
 
@@ -8,9 +10,8 @@ module TheInconvenience
       end
 
       duplicates = data.group_by(&:itself).select { |_name, entries| entries.length > 1 }.keys
-      unless duplicates.empty?
-        raise ValidationError, "#{path} contains duplicate group names: #{duplicates.join(', ')}"
-      end
+
+      raise ValidationError, "#{path} contains duplicate group names: #{duplicates.join(', ')}" unless duplicates.empty?
 
       new(data)
     end

@@ -1,6 +1,8 @@
 require "optparse"
 
 module TheInconvenience
+
+  # Command line tool for rendering
   class RenderCLI
     def self.run(arguments, output: $stdout, error: $stderr)
       options = {
@@ -24,8 +26,8 @@ module TheInconvenience
       HtmlReportRenderer.render(project_data: project_data, output_file: options[:output_file])
       output.puts "Wrote #{options[:output_file]}"
       0
-    rescue OptionParser::ParseError, ValidationError => cli_error
-      error.puts "Error: #{cli_error.message}"
+    rescue OptionParser::ParseError, ValidationError => e
+      error.puts "Error: #{e.message}"
       error.puts parser if parser
       1
     end

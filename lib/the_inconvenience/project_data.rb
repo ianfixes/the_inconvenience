@@ -1,4 +1,6 @@
 module TheInconvenience
+
+  # data class for project data
   class ProjectData
     attr_reader :groups, :modules
 

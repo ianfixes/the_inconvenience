@@ -3,6 +3,8 @@ require "fileutils"
 require "pathname"
 
 module TheInconvenience
+
+  # Render HTML reports
   class HtmlReportRenderer
     def self.render(project_data:, output_file:)
       new(output_file: output_file).render(project_data)
@@ -27,7 +29,7 @@ module TheInconvenience
         "repeat(#{project_data.modules.length - 1}, minmax(12rem, 1fr)) minmax(16rem, 1.3fr)"
       end
       print_grid_columns = grid_columns.gsub("minmax(12rem, 1fr)", "minmax(0, 1fr)")
-        .gsub("minmax(16rem, 1.3fr)", "minmax(0, 1.3fr)")
+                                       .gsub("minmax(16rem, 1.3fr)", "minmax(0, 1.3fr)")
 
       html = <<~HTML
         <!doctype html>

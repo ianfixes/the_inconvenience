@@ -2,6 +2,8 @@ require "pathname"
 require_relative "yaml_loader"
 
 module TheInconvenience
+
+  # Fetcher of structured data
   class ProjectDataLoader
     def initialize(config_dir:, module_dir:)
       @config_dir = Pathname(config_dir)
@@ -18,9 +20,8 @@ module TheInconvenience
       module_paths = @module_dir.glob("*.yaml").sort_by do |path|
         path.basename(".yaml").to_s.downcase
       end
-      if module_paths.empty?
-        raise ValidationError, "#{@module_dir} does not contain any YAML module files"
-      end
+
+      raise ValidationError, "#{@module_dir} does not contain any YAML module files" if module_paths.empty?
 
       definitions = module_paths.map do |path|
         ModuleDefinition.from_yaml(

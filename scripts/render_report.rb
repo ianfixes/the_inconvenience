@@ -2,7 +2,6 @@
 
 require_relative "../lib/the_inconvenience"
 
-
 # Keep the original Ruby API available while the canonical CLI lives in bin/.
 class ReportRenderer
   def self.render(config_dir:, module_dir:, output_file:)

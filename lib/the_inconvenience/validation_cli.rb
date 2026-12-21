@@ -1,6 +1,8 @@
 require "optparse"
 
 module TheInconvenience
+
+  # CLI interface for validating
   class ValidationCLI
     def self.run(arguments, output: $stdout, error: $stderr)
       options = {
@@ -18,8 +20,8 @@ module TheInconvenience
       ProjectValidator.validate(**options)
       output.puts "YAML validation passed"
       0
-    rescue OptionParser::ParseError, ValidationError => cli_error
-      error.puts "Validation failed: #{cli_error.message}"
+    rescue OptionParser::ParseError, ValidationError => e
+      error.puts "Validation failed: #{e.message}"
       1
     end
   end
