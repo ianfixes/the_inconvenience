@@ -1,4 +1,5 @@
 require "pathname"
+require_relative "yaml_loader"
 
 module TheInconvenience
   class ProjectDataLoader
@@ -10,7 +11,7 @@ module TheInconvenience
     def load
       groups_path = @config_dir.join("groups.yaml")
       groups_config = GroupsConfig.from_yaml(
-        YamlLoader.load(groups_path),
+        YamlLoader.from_file(groups_path),
         path: groups_path
       )
 
@@ -24,7 +25,7 @@ module TheInconvenience
       definitions = module_paths.map do |path|
         ModuleDefinition.from_yaml(
           name: path.basename(".yaml").to_s,
-          data: YamlLoader.load(path),
+          data: YamlLoader.from_file(path),
           groups: groups_config.names,
           path: path
         )

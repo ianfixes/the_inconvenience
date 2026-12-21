@@ -2,50 +2,44 @@ module TheInconvenience
   class ModuleDefinition
     attr_reader :name, :description, :items
 
+    EXPECTED_KEYS = ["description", "items"].freeze
+
+    def self.fail!(path, message)
+      raise ValidationError, message
+    end
+
+    def self.validate_structure!(data, path)
+      self.fail!(path, "must contain a YAML mapping") unless data.is_a?(Hash)
+      self.fail!(path, "has wrong keys: #{unexpected_keys.join(', ')}") unless (data.keys - EXPECTED_KEYS).empty?
+      self.fail!(path, "must contain a string description") unless data["description"].is_a?(String)
+      self.fail!(path, "must contain a non-empty description") if data["description"].empty?
+      self.fail!(path, "items must be a mapping from group names to item lists") unless data["items"].is_a?(Hash)
+      self.fail!(path, "item headings must be strings") unless data["items"].keys.all? { |g| g.is_a?(String) }
+      data["items"].each do |group, g_items|
+        self.fail!(path, "items for #{group.inspect} must be an array") unless g_items.is_a?(Array)
+        self.fail!(path, "items for #{group.inspect} must be strings") unless g_items.all? { |it| it.is_a?(String) }
+        self.fail!(path, "items for #{group.inspect} must be non-empty") if g_items.any?(&:empty?)
+      end
+    end
+
     def self.from_yaml(name:, data:, groups:, path:)
-      unless data.is_a?(Hash)
-        raise ValidationError, "#{path} must contain a YAML mapping"
-      end
-
-      unexpected_keys = data.keys - ["description", "items"]
-      unless unexpected_keys.empty?
-        raise ValidationError, "#{path} contains unsupported keys: #{unexpected_keys.join(', ')}"
-      end
-
-      description = data["description"]
-      unless description.is_a?(String) && !description.empty?
-        raise ValidationError, "#{path} must contain a non-empty string description"
-      end
+      self.validate_structure!(data, path)
 
       raw_items = data["items"]
-      unless raw_items.is_a?(Hash)
-        raise ValidationError, "#{path} items must be a mapping from group names to item lists"
-      end
-
       item_groups = raw_items.keys
-      unless item_groups.all? { |group| group.is_a?(String) }
-        raise ValidationError, "#{path} item headings must be strings"
-      end
-
       missing_groups = groups - item_groups
       unexpected_groups = item_groups - groups
-      unless missing_groups.empty? && unexpected_groups.empty?
-        details = []
-        details << "missing: #{missing_groups.join(', ')}" unless missing_groups.empty?
-        details << "unexpected: #{unexpected_groups.join(', ')}" unless unexpected_groups.empty?
-        raise ValidationError, "#{path} item headings must match config/groups.yaml (#{details.join('; ')})"
-      end
+      bad = []
+      bad << "missing: #{missing_groups.join(', ')}" unless missing_groups.empty?
+      bad << "unexpected: #{unexpected_groups.join(', ')}" unless unexpected_groups.empty?
+      self.fail!(path, "item headings must match config/groups.yaml (#{bad.join('; ')})") unless bad.empty?
 
       items = groups.each_with_object({}) do |group, normalized|
         group_items = raw_items[group]
-        unless group_items.is_a?(Array) && group_items.all? { |item| item.is_a?(String) && !item.empty? }
-          raise ValidationError, "#{path} items for #{group.inspect} must be a list of non-empty strings"
-        end
-
         normalized[group] = group_items.freeze
       end
 
-      new(name: name, description: description, items: items.freeze)
+      new(name: name, description: data["description"], items: items.freeze)
     end
 
     def initialize(name:, description:, items:)
