@@ -24,8 +24,12 @@ module TheInconvenience
       raise ValidationError, "#{@module_dir} does not contain any YAML module files" if module_paths.empty?
 
       definitions = module_paths.map do |path|
+        match   = path.basename(".yaml").to_s.match(/\A(?:(\d+)[ _])?(.+)\z/)
+        # order = match[1]&.to_i
+        name    = match[2]
+
         ModuleDefinition.from_yaml(
-          name: path.basename(".yaml").to_s,
+          name: name,
           data: YamlLoader.from_file(path),
           groups: groups_config.names,
           path: path

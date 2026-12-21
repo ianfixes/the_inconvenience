@@ -2,9 +2,9 @@ module TheInconvenience
 
   # Module data class and validator
   class ModuleDefinition
-    attr_reader :name, :description, :items
+    attr_reader :name, :description, :items, :exclusions
 
-    EXPECTED_KEYS = ["description", "items"].freeze
+    EXPECTED_KEYS = ["description", "items", "exclusions"].freeze
 
     def self.fail!(path, message)
       raise ValidationError, "#{path}: #{message}"
@@ -18,6 +18,8 @@ module TheInconvenience
       self.fail!(path, "items must be a mapping from group names to item lists") unless data["items"].is_a?(Hash)
       self.fail!(path, "item headings must be strings") unless data["items"].keys.all? { |g| g.is_a?(String) }
       data["items"].each do |group, g_items|
+        next if g_items.nil?
+
         self.fail!(path, "items for #{group.inspect} must be an array") unless g_items.is_a?(Array)
         self.fail!(path, "items for #{group.inspect} must be strings") unless g_items.all? { |it| it.is_a?(String) }
         self.fail!(path, "items for #{group.inspect} must be non-empty") if g_items.any?(&:empty?)
@@ -41,13 +43,14 @@ module TheInconvenience
         normalized[group] = group_items.freeze
       end
 
-      new(name: name, description: data["description"], items: items.freeze)
+      new(name: name, description: data["description"], items: items.freeze, exclusions: data["exclusions"] || "")
     end
 
-    def initialize(name:, description:, items:)
+    def initialize(name:, description:, items:, exclusions:)
       @name = name
       @description = description
       @items = items
+      @exclusions = exclusions
     end
   end
 end

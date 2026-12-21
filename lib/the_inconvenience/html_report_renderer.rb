@@ -37,7 +37,7 @@ module TheInconvenience
         <head>
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
-          <title>Container Grouping Matrix</title>
+          <title>Packing Matrix</title>
           <style>
             :root {
               color-scheme: light;
@@ -69,6 +69,7 @@ module TheInconvenience
               overflow-wrap: anywhere;
             }
             .cell h2 { margin: 0; font-size: .96rem; line-height: 1.3; }
+            .cell h3 { margin: 0; font-size: .76rem; line-height: 1.3; }
             .corner, .column-heading {
               display: flex;
               flex-direction: column;
@@ -78,8 +79,16 @@ module TheInconvenience
               border-color: #222;
             }
             .column-heading small { margin-top: 5px; color: #ddd; font-size: .72rem; }
-            .row-heading { display: flex; align-items: center; background: #e5e5e5; border-color: #aaa; }
+            .row-heading { align-items: center; background: #e5e5e5; border-color: #aaa; }
             .items { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 7px; }
+            .item-prefix {
+              color: #777;
+              font-size: .58rem;
+            }
+            .item-prefix .qty {
+              color: #222;
+              font-variant: italic;
+            }
             .item {
               display: inline-flex;
               max-width: 100%;
@@ -92,6 +101,10 @@ module TheInconvenience
               line-height: 1.25;
             }
             .empty { display: grid; place-items: center; background: #f8f8f8; color: #888; font-size: .8rem; font-style: italic; }
+            .exclusions {
+              font-size: .58rem;
+            }
+
             @media (max-width: 700px) { body { padding: 24px 16px; } }
             @media print {
               @page { size: landscape; margin: .4in; }
@@ -105,10 +118,9 @@ module TheInconvenience
         </head>
         <body>
           <main>
-            <h1>Conceptual item distribution</h1>
+            <h1>"The Inconvenience" Packing Matrix</h1>
             <p class="intro">
-              Each column represents a container and each row represents a conceptual group.
-              Item labels wrap naturally inside their cells; scroll horizontally on narrow screens.
+              Each column represents a kit and each row represents a container.
             </p>
             <div class="matrix-frame" role="region" aria-label="Conceptual grouping matrix" tabindex="0">
               <div class="matrix">
@@ -126,16 +138,39 @@ module TheInconvenience
                 <div class="cell row-heading"><h2>#{escape(group)}</h2></div>
         HTML
         project_data.modules.each do |mod|
-          group_items = mod.items.fetch(group)
+          group_items_raw = mod.items.fetch(group)
+          group_items = group_items_raw.nil? ? [] : group_items_raw
           if group_items.empty?
             html << "              <div class=\"cell empty\">No items</div>\n"
           else
             html << "              <div class=\"cell\"><div class=\"items\">"
             group_items.each do |item|
-              html << "<span class=\"item\">#{escape(item)}</span>"
+              # extract quantity and format
+              match = item.match(/\A(?:(\d+)x )?(?:\(([^()]*)\) )?(.+)\z/)
+              quantity = match[1]&.to_i
+              format   = match[2]
+              item     = match[3]
+
+              q_str = quantity.nil? ? "" : "<span class=\"qty\">#{quantity}&times;</span>&nbsp;"
+              f_str = format.nil? ? "" : escape(format)
+              prefix = q_str.nil? && f_str.nil? ? "" : "<span class=\"item-prefix\">#{q_str}#{f_str}</span>&nbsp;"
+              html << "<span class=\"item\">#{prefix}#{escape(item)}</span>"
             end
             html << "</div></div>\n"
           end
+        end
+      end
+
+      html << <<~HTML
+
+              <div class="cell row-heading"><h2>Exclusions</h2>
+              <h3>(Leave at home)</h3></div>
+      HTML
+      project_data.modules.each do |mod|
+        html << if mod.exclusions.empty?
+          "              <div class=\"cell empty\">None</div>\n"
+        else
+          "              <div class=\"cell exclusions\">#{mod.exclusions}</div>\n"
         end
       end
 
