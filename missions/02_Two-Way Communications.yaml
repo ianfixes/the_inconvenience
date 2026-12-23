@@ -1,0 +1,34 @@
+---
+description: >-
+  Execute a legal, practiced, and tested communications task with a known person or organization
+
+items:
+  Waist:
+    - FRS/GMRS handheld radio
+    - (card) channel guide
+
+  Backpack:
+    - Spare batteries for radio
+    - Written channel operating procedure
+    - Written fallback plan
+    - Communications-range record
+
+  Vehicle:
+    - CB radio
+    - CB antenna
+    - HAM radio
+    - HAM antenna
+    - FRS/GMRS radio
+    - FRS/GMRS antenna
+    - Documentation
+
+  Home:
+    - Stationary radios
+    - Fixed antennas
+    - communications plans
+    - Operating logs
+    - Charged power supply
+
+exclusions: >-
+  GMRS and ordinary amateur-radio transmitting generally require appropriate FCC licensing.
+  Owning a radio does not establish an available correspondent, working range, or a rescue network.

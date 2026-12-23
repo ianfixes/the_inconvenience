@@ -1,0 +1,32 @@
+---
+description: >-
+  Medication, medical device, or treatment that cannot safely be interrupted.
+
+items:
+  Waist:
+    - Rescue inhaler
+    - Epi Pen
+    - Glucose / Glucagon
+    - Medical alert ID
+    - Medical aids
+
+  Backpack:
+    - Prescription reserve
+    - Medication and dose list
+    - Prescription info
+    - Glucose test kit
+    - Medical device
+    - Medical device charge cable
+    - Temperature protection
+
+  Vehicle:
+    - Medical device spare parts
+    - Medical device power solution
+    - Temperature-control equipment
+
+  Home:
+    - All medical equipment
+
+exclusions: >-
+  Do not routinely store heat- or cold-sensitive essential medicines in a parked vehicle.
+  The medical plan takes precedence over the ordinary pyramid whenever necessary.

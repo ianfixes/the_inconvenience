@@ -4,6 +4,8 @@ require "pathname"
 
 module TheInconvenience
 
+  KitCharacteristics = Struct.new(:project_data_member, :css_class, keyword_init: true)
+
   # Render HTML reports
   class HtmlReportRenderer
     def self.render(project_data:, output_file:)
@@ -23,10 +25,10 @@ module TheInconvenience
     private
 
     def document(project_data)
-      grid_columns = if project_data.modules.length == 1
+      grid_columns = if project_data.total_kits == 1
         "minmax(16rem, 1.3fr)"
       else
-        "repeat(#{project_data.modules.length - 1}, minmax(12rem, 1fr)) minmax(16rem, 1.3fr)"
+        "repeat(#{project_data.total_kits - 1}, minmax(12rem, 1fr)) minmax(16rem, 1.3fr)"
       end
       print_grid_columns = grid_columns.gsub("minmax(12rem, 1fr)", "minmax(0, 1fr)")
                                        .gsub("minmax(16rem, 1.3fr)", "minmax(0, 1.3fr)")
@@ -67,19 +69,27 @@ module TheInconvenience
               border-radius: 6px;
               background: #fff;
               overflow-wrap: anywhere;
+              word-break: keep-all;
             }
             .cell h2 { margin: 0; font-size: .96rem; line-height: 1.3; }
             .cell h3 { margin: 0; font-size: .76rem; line-height: 1.3; }
-            .corner, .column-heading {
+            .column-heading {
               display: flex;
               flex-direction: column;
               justify-content: center;
+            }
+            .kit-heading {
               background: #222;
               color: #fff;
               border-color: #222;
             }
+            .mission-heading {
+              background: #422;
+              color: #fff;
+              border-color: #222;
+            }
             .column-heading small { margin-top: 5px; color: #ddd; font-size: .72rem; }
-            .row-heading { align-items: center; background: #e5e5e5; border-color: #aaa; }
+            .corner, .row-heading { align-items: center; background: #e5e5e5; border-color: #aaa; }
             .items { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 7px; }
             .item-prefix {
               color: #777;
@@ -124,39 +134,50 @@ module TheInconvenience
             </p>
             <div class="matrix-frame" role="region" aria-label="Conceptual grouping matrix" tabindex="0">
               <div class="matrix">
-                <div class="cell corner"><h2>Group</h2></div>
+                <div class="cell corner"><h2>Kit &rarr;</h2><br /><br /><h2>Container</h2><h2>&darr;</h2></div>
       HTML
 
-      project_data.modules.each do |mod|
-        html << <<~HTML
-                <div class="cell column-heading"><h2>#{escape(mod.name)}</h2><small>#{escape(mod.description)}</small></div>
-        HTML
+      sections = [
+        KitCharacteristics.new(project_data_member: :modules, css_class: "kit-heading"),
+        KitCharacteristics.new(project_data_member: :missions, css_class: "mission-heading"),
+      ]
+
+      sections.each do |section|
+        data_source = project_data.send(section.project_data_member)
+        data_source.each do |kit|
+          html << <<~HTML
+                  <div class="cell column-heading #{section.css_class}"><h2>#{escape(kit.name)}</h2><small>#{escape(kit.description)}</small></div>
+          HTML
+        end
       end
 
       project_data.groups.each do |group|
         html << <<~HTML
                 <div class="cell row-heading"><h2>#{escape(group)}</h2></div>
         HTML
-        project_data.modules.each do |mod|
-          group_items_raw = mod.items.fetch(group)
-          group_items = group_items_raw.nil? ? [] : group_items_raw
-          if group_items.empty?
-            html << "              <div class=\"cell empty\">No items</div>\n"
-          else
-            html << "              <div class=\"cell\"><div class=\"items\">"
-            group_items.each do |item|
-              # extract quantity and format
-              match = item.match(/\A(?:(\d+)x )?(?:\(([^()]*)\) )?(.+)\z/)
-              quantity = match[1]&.to_i
-              format   = match[2]
-              item     = match[3]
+        sections.each do |section|
+          data_source = project_data.send(section.project_data_member)
+          data_source.each do |kit|
+            group_items_raw = kit.items.fetch(group)
+            group_items = group_items_raw.nil? ? [] : group_items_raw
+            if group_items.empty?
+              html << "              <div class=\"cell empty\">No items</div>\n"
+            else
+              html << "              <div class=\"cell\"><div class=\"items\">"
+              group_items.each do |item|
+                # extract quantity and format
+                match = item.match(/\A(?:(\d+)x )?(?:\(([^()]*)\) )?(.+)\z/)
+                quantity = match[1]&.to_i
+                format   = match[2]
+                item     = match[3]
 
-              q_str = quantity.nil? ? "" : "<span class=\"qty\">#{quantity}&times;</span>&nbsp;"
-              f_str = format.nil? ? "" : escape(format)
-              prefix = q_str.nil? && f_str.nil? ? "" : "<span class=\"item-prefix\">#{q_str}#{f_str}</span>&nbsp;"
-              html << "<span class=\"item\">#{prefix}#{escape(item)}</span>"
+                q_str = quantity.nil? ? "" : "<span class=\"qty\">#{quantity}&times;</span>&nbsp;"
+                f_str = format.nil? ? "" : escape(format)
+                prefix = q_str.nil? && f_str.nil? ? "" : "<span class=\"item-prefix\">#{q_str}#{f_str}</span>&nbsp;"
+                html << "<span class=\"item\">#{prefix}#{escape(item)}</span>"
+              end
+              html << "</div></div>\n"
             end
-            html << "</div></div>\n"
           end
         end
       end
@@ -166,11 +187,15 @@ module TheInconvenience
               <div class="cell row-heading"><h2>Exclusions</h2>
               <h3>(Leave at home)</h3></div>
       HTML
-      project_data.modules.each do |mod|
-        html << if mod.exclusions.empty?
-          "              <div class=\"cell empty\">None</div>\n"
-        else
-          "              <div class=\"cell exclusions\">#{mod.exclusions}</div>\n"
+      sections.each do |section|
+        data_source = project_data.send(section.project_data_member)
+
+        data_source.each do |kit|
+          html << if kit.exclusions.empty?
+            "              <div class=\"cell empty\">None</div>\n"
+          else
+            "              <div class=\"cell exclusions\">#{escape(kit.exclusions)}</div>\n"
+          end
         end
       end
 
