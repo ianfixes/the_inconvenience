@@ -94,6 +94,7 @@ module TheInconvenience
             .item-prefix {
               color: #777;
               font-size: .58rem;
+              overflow-wrap: normal;
             }
             .item-prefix .qty {
               color: #222;
