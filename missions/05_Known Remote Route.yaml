@@ -1,0 +1,24 @@
+---
+description: >-
+  Evacuate on a route or duration that substantially delays shelter and assistance.
+items:
+  Waist:
+    - paper route map
+
+  Backpack:
+    - Water capacity
+    - Water treatment
+    - Survival rations
+    - Ground insulation
+
+  Vehicle:
+    - Water items
+    - Food items
+    - Shelter items
+
+  Home:
+
+
+exclusions: >-
+  This mission requires a more detailed route-specific safety assessment.
+  It cannot be justified solely by imagining that every road and service will fail.

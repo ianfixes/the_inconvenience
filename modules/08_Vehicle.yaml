@@ -1,0 +1,36 @@
+---
+description: >-
+  Preserve the vehicle's ability to carry occupants toward safety
+  and manage ordinary roadside failures.
+
+items:
+  Waist:
+
+  Backpack:
+
+  Vehicle:
+    - Spare tire
+    - Jack and lug wrench
+    - Tire inflator
+    - Tire pressure gauge
+    - Jumper cables
+    - Vehicle tool kit
+    - (roll) Duct tape
+    - (bag) cable ties
+    - spare fuses
+    - spare bulbs
+    - windshield scraper / brush
+    - folding shovel
+    - traction mat
+    - (1L bottle) washer fluid
+
+  Home:
+    - Maintenance fluids
+    - Service tools
+    - Battery charger
+    - Floor jack
+
+exclusions: >-
+  Recovery winch, extensive off-road gear, heavy breaching tools,
+  fuel cans without a specific safe and legal need, and
+  equipment requiring skills the user does not possess.

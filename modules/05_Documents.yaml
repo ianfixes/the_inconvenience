@@ -1,0 +1,37 @@
+---
+description: >-
+  Maintain identity, access to services and money, and the ability to contact people or recover essential records.
+
+items:
+  Waist:
+    - (small bills) $300
+    - (waterproof card) emergency contacts
+    - (waterproof card) emergency meeting points
+    - (waterproof card) medical information
+    - (mini) pen or pencil
+    - (small) notepad
+
+  Backpack:
+    - waterproof envelope
+    - (page) copy of ID
+    - (page) Insurance contact info
+    - (page) Service-provider contact info
+    - (page) family evac/rendezvous plan
+    - (page) escape routes to shelters
+
+  Vehicle:
+    - Expanded contact list
+    - Travel documents
+    - 2FA backup codes
+
+  Home:
+    - Original identity documents
+    - Original property records
+    - Insurance policies
+    - household inventories
+    - Extra hardware security key
+
+exclusions: >-
+  Original Social Security card, birth certificate, full legal-document archive,
+  unencrypted USB drive containing sensitive records, and a paper list of
+  complete account credentials.

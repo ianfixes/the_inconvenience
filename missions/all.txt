@@ -1,0 +1,122 @@
+MISSION 1 — PERSONAL MEDICAL CONTINUITY
+Trigger: The particular person depends on a medication, medical device, or treatment that cannot safely be interrupted.
+This mission is optional for the general population but mandatory for the individual when a real medical dependency exists.
+A — Waist / On Person
+Required rescue inhaler
+Prescribed epinephrine auto-injector(s)
+Necessary immediately accessible prescription medications
+Prescribed emergency glucose or glucagon treatment when applicable
+Medical-alert identification
+Critical medical-information card
+Essential corrective eyewear or medical aids not already being worn
+B — Backpack
+Emergency reserve of essential prescriptions as arranged with clinician/pharmacist
+Current medication and dosage list
+Copies of relevant prescription information
+Blood-glucose meter, test strips, and lancets when required
+Insulin delivery supplies when required
+Necessary medical-device charging cable or batteries
+Hearing-aid batteries when required
+Spare corrective eyeglasses
+Medically necessary food or fluid supplies
+Portable temperature-protection solution for medicines that require one, properly validated for the medicine
+C — Vehicle
+Additional necessary medical supplies for the journey, maintained within their proper storage limits
+Medical-device spare parts or accessories
+Transportation equipment required for mobility or caregiving
+Portable medical-device power solution where appropriate
+More substantial medicine temperature-control equipment where required
+D — House
+Routine prescription stock and agreed emergency reserve
+Replacement medical-device supplies
+Normal temperature-controlled medicine storage
+Medical records and clinician contact information
+Medical-equipment maintenance and charging equipment
+Rule: Do not routinely store heat- or cold-sensitive essential medicines in a parked vehicle. The medical plan takes precedence over the ordinary pyramid whenever necessary.
+
+MISSION 2 — TWO-WAY COMMUNICATIONS
+Trigger: A real communications task exists with a known person or organization, and the system is compatible, legal, practiced, and tested.
+No standard waist-pack equipment.
+B — Backpack: Short-Range Coordination
+FRS handheld radio with charged batteries
+Second FRS radio for the established partner, stored or prepositioned with that person
+Spare radio battery set or approved charging system
+Written channel and operating procedure
+Agreed rendezvous location and fallback plan
+Tested communications-range record for the intended locations
+For an established licensed GMRS arrangement, substitute appropriate GMRS equipment and operating plan rather than automatically carrying both systems.
+C — Vehicle: Vehicle-Based Communications
+Certified CB transceiver, if the vehicle has a real CB communications use
+Appropriate mounted CB antenna
+Proper vehicle power connection and microphone
+Tested communications procedure and known contacts
+For a licensed amateur-radio operator with an established communications plan:
+Suitable mobile amateur transceiver
+Appropriate antenna and feed line
+Protected power wiring
+Tested local repeater or simplex-frequency plan
+Written contact schedule and fallback procedure
+Necessary accessories and operating documentation
+D — House
+Stationary radios used in the person's regular communications activities
+Fixed antennas and power systems
+Spare batteries and radio maintenance equipment
+Operating logs and established communications plans
+Separate Remote-Travel Communications Mission
+Satellite emergency messenger or personal locator beacon appropriate to the route
+Current subscription or beacon registration, as applicable
+Charged power supply
+Knowledge of the device's coverage, limitations, and emergency activation procedure
+Regulatory note: In the United States, ordinary FRS and CB operation do not require individual licenses; GMRS and ordinary amateur-radio transmitting generally require appropriate FCC licensing.
+Planning boundary: Owning a radio does not establish an available correspondent, working range, or a rescue network.
+OTHER SPECIFIC MISSIONS
+These are separate, preplanned overlays, not additional standard pyramids.
+
+Mission 3 — Assist a Specific Person Evacuating
+Trigger: A known dependent, relative, neighbor, or other person has agreed to a particular evacuation arrangement.
+Their contact and pickup addresses
+Agreed pickup location and fallback meeting point
+Copy of their necessary medical or accessibility instructions, with permission
+Essential assistance or transfer equipment
+Required mobility aid
+Needed child restraint or vehicle accommodation
+Relevant keys or access authorization
+Tested two-way radio equipment if the Communications Mission applies
+Agreed transportation and contingency procedure
+
+Mission 4 — Pet Evacuation
+Trigger: A specific animal is part of the evacuation plan.
+Leash and harness
+Appropriate carrier or crate
+Collapsible food and water bowls
+Water and food for the expected journey
+Required pet medication
+Waste bags or litter supplies
+Identification, microchip information, and vaccination records
+Known pet-friendly destination or shelter arrangement
+
+Mission 5 — Known Remote or Delayed-Shelter Route
+Trigger: The actual evacuation route extends through an area where reaching shelter or assistance may be substantially delayed.
+Verified paper route map
+Water capacity matched to the known route
+Appropriate water treatment if the route includes known usable natural water sources
+Additional ready-to-eat food matched to the journey
+Adequate cold-weather insulation for the expected conditions
+Ground insulation appropriate to the actual exposure risk
+Additional first aid or immobilization supplies justified by delayed treatment
+Satellite emergency communication device where coverage and need justify one
+This mission requires a more detailed route-specific safety assessment. It cannot be justified solely by imagining that every road and service will fail.
+
+Mission 6 — Post-Disaster Return and Cleanup
+Trigger: Official conditions permit return, the site has been assessed as safe for the intended activity, and a specific cleanup task has been identified.
+Work gloves selected for the task
+Correct respiratory protection for the identified hazard
+Protective eyewear or goggles
+Appropriate protective clothing
+Sturdy protective footwear
+Task-specific cleanup tools
+Heavy-duty waste bags
+Hand-cleaning supplies
+Suitable waste-handling containers
+Flashlight or work lighting
+Appropriate first aid supplies

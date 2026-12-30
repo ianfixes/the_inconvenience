@@ -1,0 +1,33 @@
+---
+description: Keep the person sufficiently dry and insulated to continue traveling or survive an unexpected halt.
+items:
+  Waist:
+    - Poncho
+    - Space blanket
+  Backpack:
+    - Emergency bivy
+    - 2x (3 mil) contractor bag
+    - Wicking base layer
+    - Warm hat
+    - Gloves or mitts
+    - Waterproof jacket
+    - Small foam sit pad
+  Vehicle:
+    - Blanket
+    - 1x Change of clothing
+    - Waterproof jacket
+    - Waterproof trousers
+    - Waterproof boots or overshoes
+    - Warm hat
+    - Warm gloves
+    - Bed roll
+  Home:
+    - Winter clothes
+    - Blankets and bedding
+    - Sleeping bags
+    - Sleeping pads
+    - Tents and tarps
+    - Additional waterproof sheeting
+    - Replacement ponchos and emergency bivies
+exclusions: Full sleeping bag, tent, bedroll, traditional woobie by default, tarp poles, shelter-construction equipment, candles as a heating method, routine fire-starting supplies.
+# Special note: The poncho, bivy, insulating clothing, and ground barrier form a best-effort exposure system. They are not certified to make sleeping outdoors safe at a particular temperature. The ground barrier stops moisture; only actual insulation substantially addresses conductive heat loss.
